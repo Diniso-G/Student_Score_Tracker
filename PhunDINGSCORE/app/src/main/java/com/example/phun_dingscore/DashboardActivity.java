@@ -12,6 +12,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.phun_dingscore.adaptor.SubjectAdapter;
+import com.example.phun_dingscore.data.SubjectRepository;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 
@@ -19,9 +21,9 @@ public class DashboardActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private TextView tvSummary, tvEmptyState;
-    //private SubjectRepository repository;
+    private SubjectRepository repository;
 
-    //private SubjectAdapter adapter;
+    private SubjectAdapter adapter;
 
 
     @Override
@@ -30,7 +32,7 @@ public class DashboardActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_dashboard);
 
-        //repository = new SubjectRepository(this);
+        repository = new SubjectRepository(this);
         recyclerView = findViewById(R.id.recyclerSubjects);
         tvSummary = findViewById(R.id.tvSummary);
         tvEmptyState = findViewById(R.id.tvEmptyState);

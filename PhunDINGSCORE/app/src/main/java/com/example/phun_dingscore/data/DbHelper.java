@@ -1,0 +1,38 @@
+package com.example.phun_dingscore.data;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteOpenHelper;
+
+public class DbHelper extends SQLiteOpenHelper {
+    private static final String DB_NAME = "phunding_score.db";
+    private static final int DB_VERSION = 1;
+    private static final String TABLE_SUBJECTS = "subjects";
+    private static final String COL_SUBJECT_ID = "_id";
+    private static final String COL_SUBJECT_NAME = "name";
+    private static final String COL_PASS_MARK = "pass_mark";
+    private static final String COL_TARGET_MARK = "target_mark";
+    public DbHelper(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE " + TABLE_SUBJECTS + " (" +
+                COL_SUBJECT_ID + " INTERGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_SUBJECT_NAME + " TEXT NOT NULL, " +
+                COL_PASS_MARK + " REAL NOT NULL DEFAULT 50, " +
+                COL_TARGET_MARK + "REAL)");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        db.execSQL("DROP TABLE IF EXISTS "+ TABLE_SUBJECTS);
+        onCreate(db);
+    }
+
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        db.setForeignKeyConstraintsEnabled(true);
+    }
+}

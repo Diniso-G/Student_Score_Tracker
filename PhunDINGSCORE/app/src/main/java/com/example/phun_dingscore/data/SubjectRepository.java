@@ -1,4 +1,4 @@
-package com.example.phun_dingscore.model;
+package com.example.phun_dingscore.data;
 
 import android.content.Context;
 
