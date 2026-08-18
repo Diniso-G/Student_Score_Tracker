@@ -47,7 +47,6 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Subject subject = subjects.get(position);
         holder.tvName.setText(subject.getName());
-
     }
 
     @Override
