@@ -7,11 +7,11 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DbHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "phunding_score.db";
     private static final int DB_VERSION = 1;
-    private static final String TABLE_SUBJECTS = "subjects";
-    private static final String COL_SUBJECT_ID = "_id";
-    private static final String COL_SUBJECT_NAME = "name";
-    private static final String COL_PASS_MARK = "pass_mark";
-    private static final String COL_TARGET_MARK = "target_mark";
+    public static final String TABLE_SUBJECTS = "subjects";
+    public static final String COL_SUBJECT_ID = "_id";
+    public static final String COL_SUBJECT_NAME = "name";
+    public static final String COL_PASS_MARK = "pass_mark";
+    public static final String COL_TARGET_MARK = "target_mark";
     public DbHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
     }
@@ -19,10 +19,10 @@ public class DbHelper extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE " + TABLE_SUBJECTS + " (" +
-                COL_SUBJECT_ID + " INTERGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_SUBJECT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 COL_SUBJECT_NAME + " TEXT NOT NULL, " +
                 COL_PASS_MARK + " REAL NOT NULL DEFAULT 50, " +
-                COL_TARGET_MARK + "REAL)");
+                COL_TARGET_MARK + " REAL)");
     }
 
     @Override

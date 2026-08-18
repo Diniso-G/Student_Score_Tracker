@@ -23,6 +23,7 @@
         </activity>
         <activity android:name=".DashboardActivity" android:exported="false" />
         <activity android:name=".AddSubjectActivity" android:exported="false" />
+        <activity android:name=".SubjectDetailActivity" android:exported="false" />
     </application>
 
 </manifest>

@@ -2,6 +2,7 @@ package com.example.phun_dingscore;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -41,9 +42,12 @@ public class DashboardActivity extends AppCompatActivity {
         FloatingActionButton fab = findViewById(R.id.fabAdSubject);
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        //adapter = new SubjectAdapter(subject -> {
-            //Intent intent = Intent(DashboardActivity.this, SubjectDetail)
-        //})
+        adapter = new SubjectAdapter(subject -> {
+            Intent intent = new Intent(DashboardActivity.this, SubjectDetailActivity.class);
+            intent.putExtra(SubjectDetailActivity.EXTRA_SUBJECT_ID, subject.getId());
+            startActivity(intent);
+        });
+        recyclerView.setAdapter(adapter);
 
         fab.setOnClickListener(v ->
                 startActivity(new Intent(DashboardActivity.this, AddSubjectActivity.class)));
@@ -54,10 +58,21 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        //loadData();
+        loadData();
     }
 
     private void loadData(){
+        List<Subject> subjects = repository.getAllSubjects();
+        adapter.setSubjects(subjects, repository);
 
+        tvEmptyState.setVisibility(subjects.isEmpty() ? View.VISIBLE : View.GONE);
+        recyclerView.setVisibility(subjects.isEmpty() ? View.GONE : View.VISIBLE);
+/*
+        int dueSoonCount = 0;
+
+        String summary = subjects.size() + (subjects.size() == 1 ? " subject" : " subjects") +
+                " \u00b7 " + dueSoonCount + (dueSoonCount == 1 ? " item" : " items") + " due within 7 days.";
+        tvSummary.setText(summary);
+*/
     }
 }

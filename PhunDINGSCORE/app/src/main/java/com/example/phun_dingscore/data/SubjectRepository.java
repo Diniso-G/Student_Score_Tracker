@@ -1,6 +1,14 @@
 package com.example.phun_dingscore.data;
 
+import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+
+import com.example.phun_dingscore.model.Subject;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class SubjectRepository {
 
@@ -11,5 +19,58 @@ public class SubjectRepository {
         this.appContext = context.getApplicationContext();
         this.dbHelper = new DbHelper(appContext);
     }
+    public long addSubject(Subject subject) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        return db.insert(DbHelper.TABLE_SUBJECTS, null, subjectToValues(subject));
+    }
 
+    public void updateSubject(Subject subject) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.update(DbHelper.TABLE_SUBJECTS, subjectToValues(subject), DbHelper.COL_SUBJECT_ID + "=?", new String[]
+                {String.valueOf(subject.getId())});
+    }
+
+    public void deleteSubject(long subjectId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.delete(DbHelper.TABLE_SUBJECTS,DbHelper.COL_SUBJECT_ID + "=?", new String[]
+                {String.valueOf(subjectId)});
+    }
+
+    public Subject getSubject(long subjectId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        Cursor c = db.query(DbHelper.TABLE_SUBJECTS, null, DbHelper.COL_SUBJECT_ID + "=?", new String[]
+                {String.valueOf(subjectId)}, null, null, null);
+        Subject subject = null;
+        if (c.moveToFirst()) subject = subjectFromCursor(c);
+        c.close();
+        return subject;
+    }
+
+    public List<Subject> getAllSubjects() {
+        List<Subject> list = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor c = db.query(DbHelper.TABLE_SUBJECTS, null, null, null, null, null, DbHelper.COL_SUBJECT_NAME + " ASC");
+        while (c.moveToNext()) list.add(subjectFromCursor(c));
+        c.close();
+        return list;
+    }
+
+    private ContentValues subjectToValues(Subject s) {
+        ContentValues cv = new ContentValues();
+        cv.put(DbHelper.COL_SUBJECT_NAME, s.getName());
+        cv.put(DbHelper.COL_PASS_MARK, s.getPassMark());
+        if (s.getTargetMark() == null) cv.putNull(DbHelper.COL_TARGET_MARK);
+        else cv.put(DbHelper.COL_TARGET_MARK, s.getTargetMark());
+        return cv;
+    }
+
+    private Subject subjectFromCursor(Cursor c) {
+        Subject s = new Subject();
+        s.setId(c.getLong(c.getColumnIndexOrThrow(DbHelper.COL_SUBJECT_ID)));
+        s.setName(c.getString(c.getColumnIndexOrThrow(DbHelper.COL_SUBJECT_NAME)));
+        s.setPassMark(c.getDouble(c.getColumnIndexOrThrow(DbHelper.COL_PASS_MARK)));
+        int targetIdx = c.getColumnIndexOrThrow(DbHelper.COL_TARGET_MARK);
+        s.setTargetMark(c.isNull(targetIdx) ? null : c.getDouble(targetIdx));
+        return s;
+    }
 }
