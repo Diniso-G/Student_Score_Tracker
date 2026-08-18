@@ -14,7 +14,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.phun_dingscore.adaptor.SubjectAdapter;
 import com.example.phun_dingscore.data.SubjectRepository;
+import com.example.phun_dingscore.model.Subject;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
+import java.util.List;
 
 
 public class DashboardActivity extends AppCompatActivity {
@@ -29,7 +32,6 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_dashboard);
 
         repository = new SubjectRepository(this);
@@ -40,8 +42,22 @@ public class DashboardActivity extends AppCompatActivity {
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         //adapter = new SubjectAdapter(subject -> {
+            //Intent intent = Intent(DashboardActivity.this, SubjectDetail)
         //})
 
+        fab.setOnClickListener(v ->
+                startActivity(new Intent(DashboardActivity.this, AddSubjectActivity.class)));
+
+
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        //loadData();
+    }
+
+    private void loadData(){
 
     }
 }

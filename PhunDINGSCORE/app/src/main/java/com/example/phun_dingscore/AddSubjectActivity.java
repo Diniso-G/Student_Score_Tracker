@@ -2,10 +2,10 @@ package com.example.phun_dingscore;
 
 import android.os.Bundle;
 import android.widget.EditText;
-import android.widget.Toolbar;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import com.example.phun_dingscore.data.SubjectRepository;
 import com.google.android.material.button.MaterialButton;
@@ -33,9 +33,6 @@ public class AddSubjectActivity extends AppCompatActivity {
         etPassMark = findViewById(R.id.etPassMark);
         etTargetMark = findViewById(R.id.etTargetMark);
         MaterialButton btnSave = findViewById(R.id.btnSaveSubject);
-    }
-
-    private void setSupportActionBar(Toolbar toolbar) {
     }
 
     private void save() {

@@ -31,7 +31,7 @@
         <EditText
             android:id="@+id/etSubjectName"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
             android:hint="e.g. Mathematics"
             android:inputType="textCapCharacters"
             android:layout_marginBottom="18dp" />
@@ -48,7 +48,7 @@
         <EditText
             android:id="@+id/etPassMark"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
             android:hint="e.g. 50"
             android:inputType="numberDecimal"
             android:layout_marginBottom="18dp" />
@@ -65,7 +65,7 @@
         <EditText
             android:id="@+id/etTargetMark"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="56dp"
             android:hint="Aim higher than the pass mark?"
             android:inputType="numberDecimal"
             android:layout_marginBottom="24dp" />
