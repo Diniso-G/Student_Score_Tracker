@@ -5,6 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
+import com.example.phun_dingscore.model.Assessment;
 import com.example.phun_dingscore.model.Subject;
 
 import java.util.ArrayList;
@@ -73,4 +74,61 @@ public class SubjectRepository {
         s.setTargetMark(c.isNull(targetIdx) ? null : c.getDouble(targetIdx));
         return s;
     }
+
+    public long addAssessment(Assessment assessment) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        long id = db.insert(DbHelper.TABLE_ASSESSMENTS, null, assessmentToValues(assessment));
+        assessment.setId(id);
+        return id;
+    }
+
+    public void updateAssessment(Assessment assessment) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.update(DbHelper.TABLE_ASSESSMENTS, assessmentToValues(assessment), DbHelper.COL_ASSESSMENT_ID + "=?", new String[]
+                {String.valueOf(assessment.getId())});
+    }
+
+    public void deleteAssessment(long assessmentId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        db.delete(DbHelper.TABLE_ASSESSMENTS,DbHelper.COL_ASSESSMENT_ID + "=?", new String[]
+                {String.valueOf(assessmentId)});
+    }
+
+    public Assessment getAssessment(long assessmentId) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        Cursor c = db.query(DbHelper.TABLE_ASSESSMENTS, null, DbHelper.COL_ASSESSMENT_ID + "=?", new String[]
+                {String.valueOf(assessmentId)}, null, null, null);
+        Assessment assessment = null;
+        if (c.moveToFirst()) assessment = assessmentFromCursor(c);
+        c.close();
+        return assessment;
+    }
+
+    public List<Assessment> getAssessmentsForSubjects(long subjectId) {
+        List<Assessment> list = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor c = db.query(DbHelper.TABLE_ASSESSMENTS, null, null, null, null, null, DbHelper.COL_DUE_DATE + " ASC");
+        while (c.moveToNext()) list.add(assessmentFromCursor(c));
+        c.close();
+        return list;
+    }
+
+    private ContentValues assessmentToValues(Assessment assessment) {
+        ContentValues cv = new ContentValues();
+        cv.put(DbHelper.COL_ASSESSMENT_NAME, assessment.getName());
+        cv.put(DbHelper.COL_WEIGHT, assessment.getWeight());
+        if (assessment.getScore() == null) cv.putNull(DbHelper.COL_SCORE);
+        else cv.put(DbHelper.COL_SCORE, assessment.getScore());
+        return cv;
+    }
+
+    private Assessment assessmentFromCursor(Cursor c) {
+        Assessment assessment = new Assessment();
+        assessment.setId(c.getLong(c.getColumnIndexOrThrow(DbHelper.COL_ASSESSMENT_ID)));
+        assessment.setName(c.getString(c.getColumnIndexOrThrow(DbHelper.COL_ASSESSMENT_NAME)));
+        assessment.setWeight(c.getDouble(c.getColumnIndexOrThrow(DbHelper.COL_WEIGHT)));
+
+        return assessment;
+    }
+
 }

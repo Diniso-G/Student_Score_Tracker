@@ -12,6 +12,16 @@ public class DbHelper extends SQLiteOpenHelper {
     public static final String COL_SUBJECT_NAME = "name";
     public static final String COL_PASS_MARK = "pass_mark";
     public static final String COL_TARGET_MARK = "target_mark";
+
+    public static final String TABLE_ASSESSMENTS = "assessments";
+    public static final String COL_ASSESSMENT_ID = "_id";
+    public static final String COL_ASSESSMENT_SUBJECT_ID = "subject_id";
+    public static final String COL_ASSESSMENT_NAME = "name";
+    public static final String COL_WEIGHT = "weight";
+    public static final String COL_COMPLETED = "completed";
+    public static final String COL_SCORE = "score";
+    public static final String COL_DUE_DATE = "due_date";
+
     public DbHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
     }
@@ -23,11 +33,23 @@ public class DbHelper extends SQLiteOpenHelper {
                 COL_SUBJECT_NAME + " TEXT NOT NULL, " +
                 COL_PASS_MARK + " REAL NOT NULL DEFAULT 50, " +
                 COL_TARGET_MARK + " REAL)");
+
+        db.execSQL("CREATE TABLE " + TABLE_ASSESSMENTS + " (" +
+                COL_ASSESSMENT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                COL_ASSESSMENT_SUBJECT_ID + " INTEGER NOT NULL, " +
+                COL_ASSESSMENT_NAME + " TEXT NOT NULL, " +
+                COL_WEIGHT + " REAL NOT NULL DEFAULT 0, " +
+                COL_COMPLETED + " REAL NOT NULL DEFAULT 0, " +
+                COL_SCORE + " REAL, " +
+                COL_DUE_DATE + " INTEGER, " +
+                "FOREIGN KEY(" + COL_ASSESSMENT_SUBJECT_ID + ") REFERENCES " +
+                TABLE_SUBJECTS + "(" + COL_SUBJECT_ID + ") ON DELETE CASCADE)");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS "+ TABLE_SUBJECTS);
+        db.execSQL("DROP TABLE IF EXISTS "+ TABLE_ASSESSMENTS);
         onCreate(db);
     }
 
