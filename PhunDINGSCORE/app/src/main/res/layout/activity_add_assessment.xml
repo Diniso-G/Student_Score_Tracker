@@ -94,6 +94,41 @@
                 android:text="Already completed"
                 android:textColor="#344054"
                 android:layout_marginBottom="10dp"/>
+            
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Score (%)"
+                android:textColor="#344054"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp"/>
+            
+            <EditText
+                android:id="@+id/etScore"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Only used once completed"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="24dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveAssessment"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Save Assessment"
+                android:backgroundTint="#4f46e5"
+                android:layout_marginBottom="12dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDeleteAssessment"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Delete Assessment"
+                android:textColor="#d1594b"
+                app:strokeColor="#d1594b"
+                android:visibility="gone"/>
 
         </LinearLayout>
     </LinearLayout>
