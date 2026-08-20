@@ -40,12 +40,26 @@
                     android:padding="16dp"
                     android:gravity="center_vertical">
 
+                    <com.example.phun_dingscore.view.GaugeView
+                        android:id="@+id/gaugeView"
+                        android:layout_width="130dp"
+                        android:layout_height="90dp"/>
+
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical"
                         android:layout_marginStart="16dp">
+
+                        <TextView
+                            android:id="@+id/tvGaugeReadout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="\u2014"
+                            android:textColor="#111827"
+                            android:textSize="22sp"
+                            android:textStyle="bold"/>
 
                         <TextView
                             android:id="@+id/tvStatusBadge"
@@ -72,7 +86,45 @@
                 </LinearLayout>
 
             </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ASSESSMENTS"
+                android:textColor="#344054"
+                android:textStyle="bold"
+                android:textSize="11sp"
+                android:letterSpacing="0.15"
+                android:layout_marginBottom="10dp"/>
+
+            <TextView
+                android:id="@+id/tvEmptyAssessments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No assessments yet. Tap + to add one."
+                android:textColor="#6b7280"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:paddingTop="24dp"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerAssessments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"/>
         </LinearLayout>
     </ScrollView>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddAssessment"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="#4f46e5"
+        app:tint="#ffffff"
+        android:contentDescription="Add assessment"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
