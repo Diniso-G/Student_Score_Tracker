@@ -15,6 +15,7 @@ import com.example.phun_dingscore.R;
 import com.example.phun_dingscore.data.SubjectRepository;
 import com.example.phun_dingscore.model.Assessment;
 import com.example.phun_dingscore.model.Subject;
+import com.example.phun_dingscore.util.DateFormatUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,7 +54,36 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Assessment assessment = assessments.get(position);
         holder.tvName.setText(assessment.getName());
+        holder.tvWeight.setText(trim(assessment.getWeight()) + "%");
 
+        if (assessment.isCompleted()) {
+            holder.tvScore.setVisibility(View.VISIBLE);
+            holder.tvScore.setText("Scored " + trim(assessment.getScore() == null ? 0 : assessment.getScore()) + "%");
+        } else {
+            holder.tvScore.setVisibility(View.VISIBLE);
+        }
+
+        if (assessment.getDueDateMillis() != null) {
+            holder.tvDueDate.setVisibility(View.VISIBLE);
+            String label = DateFormatUtil.formatDate(assessment.getDueDateMillis());
+            if(!assessment.isCompleted()) {
+                int days = DateFormatUtil.daysUntil(assessment.getDueDateMillis());
+                if (days < 0) label += " - oveerdue";
+                else if (days == 0) label += " - due today";
+                else if (days == 1) label += " - due tommorrow";
+                else label += " - " + days + " days left";
+            }
+            holder.tvDueDate.setText(label);
+        } else {
+            holder.tvDueDate.setVisibility(View.GONE);
+        }
+
+        holder.cbCompleted.setOnCheckedChangeListener(null);
+        holder.cbCompleted.setChecked(assessment.isCompleted());
+        holder.cbCompleted.setOnCheckedChangeListener((buttonView, isChecked) ->
+                listener.onCompletedToggled(assessment, isChecked));
+        holder.itemView.setOnClickListener(v -> listener.onAssessmentClick(assessment));
+        holder.btnDelete.setOnClickListener(v -> listener.onDeleteClick(assessment));
     }
 
     @Override

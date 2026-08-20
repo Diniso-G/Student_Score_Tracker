@@ -13,6 +13,7 @@ import com.example.phun_dingscore.data.SubjectRepository;
 import com.example.phun_dingscore.model.Assessment;
 import com.example.phun_dingscore.model.Subject;
 import com.example.phun_dingscore.util.DateFormatUtil;
+import com.example.phun_dingscore.util.PassMarkCalculator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,6 +52,10 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
         holder.tvName.setText(subject.getName());
 
         List<Assessment> assessments = repository.getAssessmentsForSubject(subject.getId());
+        PassMarkCalculator.Stats stats = PassMarkCalculator.compute(subject.getPassMark(), subject.getTargetMark(), assessments);
+
+        holder.tvStatus.setText(statusLabel(stats.status));
+        holder.statusDot.setBackgroundResource(statusDotDrawable(stats.status));
 
         Long nextDue = nextDueDate(assessments);
         holder.tvNextDue.setText(nextDue == null ? "No upcoming due date" : "Next due: " + DateFormatUtil.formatDate(nextDue));
@@ -63,7 +68,7 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
         return subjects.size();
     }
 
-    private long nextDueDate(List<Assessment> assessments){
+    private Long nextDueDate(List<Assessment> assessments){
         Long next = null;
         long now = System.currentTimeMillis();
         for (Assessment assessment: assessments) {
@@ -72,6 +77,36 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
             if (next == null || assessment.getDueDateMillis() < next) next = assessment.getDueDateMillis();
         }
         return next;
+    }
+
+    private String statusLabel(PassMarkCalculator.Status status) {
+        switch (status) {
+            case SAFE: return "On track";
+            case SECURED: return "Secured";
+            case WARNING: return "Keep pace";
+            case DANGER: return "At risk";
+            case IMPOSSIBLE: return "Target out of reach";
+            case FINAL_PASS: return "Passsed";
+            case FINAL_FAIL: return "Below pass mark";
+            default: return "No data yet";
+        }
+    }
+
+    private int statusDotDrawable(PassMarkCalculator.Status status){
+        switch (status) {
+            case SECURED:
+            case SAFE:
+            case FINAL_PASS:
+                return R.drawable.dot_green;
+            case WARNING:
+                return R.drawable.dot_amber;
+            case DANGER:
+            case IMPOSSIBLE:
+            case FINAL_FAIL:
+                return R.drawable.dot_red;
+            default:
+                return R.drawable.dot_grey;
+        }
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
