@@ -10,7 +10,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.phun_dingscore.R;
 import com.example.phun_dingscore.data.SubjectRepository;
+import com.example.phun_dingscore.model.Assessment;
 import com.example.phun_dingscore.model.Subject;
+import com.example.phun_dingscore.util.DateFormatUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,11 +49,29 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Subject subject = subjects.get(position);
         holder.tvName.setText(subject.getName());
+
+        List<Assessment> assessments = repository.getAssessmentsForSubject(subject.getId());
+
+        Long nextDue = nextDueDate(assessments);
+        holder.tvNextDue.setText(nextDue == null ? "No upcoming due date" : "Next due: " + DateFormatUtil.formatDate(nextDue));
+
+        holder.itemView.setOnClickListener(v -> listener.onSubjectClick(subject));
     }
 
     @Override
     public int getItemCount() {
         return subjects.size();
+    }
+
+    private long nextDueDate(List<Assessment> assessments){
+        Long next = null;
+        long now = System.currentTimeMillis();
+        for (Assessment assessment: assessments) {
+            if (assessment.isCompleted() || assessment.getDueDateMillis() == null) continue;
+            if (assessment.getDueDateMillis() < now) continue;
+            if (next == null || assessment.getDueDateMillis() < next) next = assessment.getDueDateMillis();
+        }
+        return next;
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {

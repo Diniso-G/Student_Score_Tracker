@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.phun_dingscore.adaptor.SubjectAdapter;
 import com.example.phun_dingscore.data.SubjectRepository;
+import com.example.phun_dingscore.model.Assessment;
 import com.example.phun_dingscore.model.Subject;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -67,12 +68,19 @@ public class DashboardActivity extends AppCompatActivity {
 
         tvEmptyState.setVisibility(subjects.isEmpty() ? View.VISIBLE : View.GONE);
         recyclerView.setVisibility(subjects.isEmpty() ? View.GONE : View.VISIBLE);
-/*
+
+        List<Assessment> upcoming = repository.getUpcomingAssessments();
         int dueSoonCount = 0;
+        long weekFromNow = System.currentTimeMillis() + (7L * 24 * 60 * 60 * 1000);
+        for (Assessment assessment : upcoming) {
+            if (assessment.getDueDateMillis() != null && assessment.getDueDateMillis() <= weekFromNow) {
+                dueSoonCount++;
+            }
+        }
 
         String summary = subjects.size() + (subjects.size() == 1 ? " subject" : " subjects") +
                 " \u00b7 " + dueSoonCount + (dueSoonCount == 1 ? " item" : " items") + " due within 7 days.";
         tvSummary.setText(summary);
-*/
+
     }
 }

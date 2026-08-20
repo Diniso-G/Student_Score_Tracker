@@ -104,30 +104,54 @@ public class SubjectRepository {
         return assessment;
     }
 
-    public List<Assessment> getAssessmentsForSubjects(long subjectId) {
+    public List<Assessment> getAssessmentsForSubject(long subjectId) {
         List<Assessment> list = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor c = db.query(DbHelper.TABLE_ASSESSMENTS, null, null, null, null, null, DbHelper.COL_DUE_DATE + " ASC");
+        Cursor c = db.query(DbHelper.TABLE_ASSESSMENTS, null, DbHelper.COL_ASSESSMENT_SUBJECT_ID + "=?", new String[]{String.valueOf(subjectId)}, null, null, DbHelper.COL_DUE_DATE + " ASC");
         while (c.moveToNext()) list.add(assessmentFromCursor(c));
         c.close();
         return list;
     }
 
+    public List<Assessment> getUpcomingAssessments() {
+        List<Assessment> list = new ArrayList<>();
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor c = db.query(DbHelper.TABLE_ASSESSMENTS, null, DbHelper.COL_COMPLETED + "=0 AND " + DbHelper.COL_DUE_DATE + " IS NOT NULL",
+                null, null, null, DbHelper.COL_DUE_DATE + " ASC");
+        while (c.moveToNext()) list.add(assessmentFromCursor(c));
+        c.close();
+        return list;
+    }
+
+    public List<Assessment> getAllPendingAssessmentsWithDueDates() {
+        return  getUpcomingAssessments();
+    }
+
     private ContentValues assessmentToValues(Assessment assessment) {
         ContentValues cv = new ContentValues();
+        cv.put(DbHelper.COL_ASSESSMENT_SUBJECT_ID, assessment.getSubjectId());
         cv.put(DbHelper.COL_ASSESSMENT_NAME, assessment.getName());
         cv.put(DbHelper.COL_WEIGHT, assessment.getWeight());
+        cv.put(DbHelper.COL_COMPLETED, assessment.isCompleted() ? 1 : 0);
         if (assessment.getScore() == null) cv.putNull(DbHelper.COL_SCORE);
         else cv.put(DbHelper.COL_SCORE, assessment.getScore());
+        if (assessment.getDueDateMillis() == null) cv.putNull(DbHelper.COL_DUE_DATE);
+        else cv.put(DbHelper.COL_DUE_DATE, assessment.getDueDateMillis());
         return cv;
     }
 
     private Assessment assessmentFromCursor(Cursor c) {
         Assessment assessment = new Assessment();
         assessment.setId(c.getLong(c.getColumnIndexOrThrow(DbHelper.COL_ASSESSMENT_ID)));
+        assessment.setSubjectId(c.getLong(c.getColumnIndexOrThrow(DbHelper.COL_ASSESSMENT_SUBJECT_ID)));
         assessment.setName(c.getString(c.getColumnIndexOrThrow(DbHelper.COL_ASSESSMENT_NAME)));
         assessment.setWeight(c.getDouble(c.getColumnIndexOrThrow(DbHelper.COL_WEIGHT)));
+        assessment.setCompleted(c.getInt(c.getColumnIndexOrThrow(DbHelper.COL_COMPLETED)) == 1);
 
+        int scordIdx = c.getColumnIndexOrThrow(DbHelper.COL_SCORE);
+        assessment.setScore(c.isNull(scordIdx) ? null : c.getDouble(scordIdx));
+        int dueIdx = c.getColumnIndexOrThrow(DbHelper.COL_DUE_DATE);
+        assessment.setDueDateMillis(c.isNull(dueIdx) ? null : c.getLong(dueIdx));
         return assessment;
     }
 

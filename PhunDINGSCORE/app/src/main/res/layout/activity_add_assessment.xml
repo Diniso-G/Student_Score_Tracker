@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="#f3f5c">
+    android:background="#f3f5fc">
     
     <LinearLayout
         android:layout_width="match_parent"

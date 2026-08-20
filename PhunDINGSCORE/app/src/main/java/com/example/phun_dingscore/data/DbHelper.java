@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class DbHelper extends SQLiteOpenHelper {
     private static final String DB_NAME = "phunding_score.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
     public static final String TABLE_SUBJECTS = "subjects";
     public static final String COL_SUBJECT_ID = "_id";
     public static final String COL_SUBJECT_NAME = "name";
@@ -39,7 +39,7 @@ public class DbHelper extends SQLiteOpenHelper {
                 COL_ASSESSMENT_SUBJECT_ID + " INTEGER NOT NULL, " +
                 COL_ASSESSMENT_NAME + " TEXT NOT NULL, " +
                 COL_WEIGHT + " REAL NOT NULL DEFAULT 0, " +
-                COL_COMPLETED + " REAL NOT NULL DEFAULT 0, " +
+                COL_COMPLETED + " INTEGER NOT NULL DEFAULT 0, " +
                 COL_SCORE + " REAL, " +
                 COL_DUE_DATE + " INTEGER, " +
                 "FOREIGN KEY(" + COL_ASSESSMENT_SUBJECT_ID + ") REFERENCES " +
@@ -48,8 +48,8 @@ public class DbHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS "+ TABLE_SUBJECTS);
         db.execSQL("DROP TABLE IF EXISTS "+ TABLE_ASSESSMENTS);
+        db.execSQL("DROP TABLE IF EXISTS "+ TABLE_SUBJECTS);
         onCreate(db);
     }
 
