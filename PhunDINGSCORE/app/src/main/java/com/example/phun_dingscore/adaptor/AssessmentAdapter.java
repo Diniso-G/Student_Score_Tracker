@@ -1,6 +1,5 @@
 package com.example.phun_dingscore.adaptor;
 
-import android.location.GnssAntennaInfo;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,9 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.phun_dingscore.R;
-import com.example.phun_dingscore.data.SubjectRepository;
 import com.example.phun_dingscore.model.Assessment;
-import com.example.phun_dingscore.model.Subject;
 import com.example.phun_dingscore.util.DateFormatUtil;
 
 import java.util.ArrayList;
@@ -60,7 +57,7 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
             holder.tvScore.setVisibility(View.VISIBLE);
             holder.tvScore.setText("Scored " + trim(assessment.getScore() == null ? 0 : assessment.getScore()) + "%");
         } else {
-            holder.tvScore.setVisibility(View.VISIBLE);
+            holder.tvScore.setVisibility(View.GONE);
         }
 
         if (assessment.getDueDateMillis() != null) {
@@ -105,8 +102,8 @@ public class AssessmentAdapter extends RecyclerView.Adapter<AssessmentAdapter.Vi
             tvName = itemView.findViewById(R.id.tvAssessmentName);
             tvWeight = itemView.findViewById(R.id.tvAssessmentWeight);
             tvScore = itemView.findViewById(R.id.tvAssessmentScore);
-            tvDueDate = itemView.findViewById(R.id.tvDueDate);
-            cbCompleted = itemView.findViewById(R.id.cbCompleted);
+            tvDueDate = itemView.findViewById(R.id.tvAssessmentDueDate);
+            cbCompleted = itemView.findViewById(R.id.cbAssessmentCompleted);
             btnDelete = itemView.findViewById(R.id.btnDeleteAssessment);
         }
     }

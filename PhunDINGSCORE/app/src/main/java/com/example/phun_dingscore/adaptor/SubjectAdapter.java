@@ -86,7 +86,7 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
             case WARNING: return "Keep pace";
             case DANGER: return "At risk";
             case IMPOSSIBLE: return "Target out of reach";
-            case FINAL_PASS: return "Passsed";
+            case FINAL_PASS: return "Passed";
             case FINAL_FAIL: return "Below pass mark";
             default: return "No data yet";
         }
