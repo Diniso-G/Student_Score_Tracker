@@ -4,27 +4,26 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#E23365">
+    android:background="#334DE2">
 
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="match_parent"
         android:layout_height="155dp"
-        android:layout_gravity="center"
         android:layout_marginBottom="416dp"
         android:layout_weight="1"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:srcCompat="@android:drawable/ic_menu_edit"
+        app:srcCompat="@drawable/ic_launcher"
         tools:layout_editor_absoluteX="0dp" />
 
     <TextView
         android:id="@+id/textView"
-        android:layout_width="83dp"
-        android:layout_height="73dp"
+        android:layout_width="145dp"
+        android:layout_height="46dp"
         android:layout_gravity="center"
-        android:layout_marginBottom="280dp"
+        android:layout_marginBottom="320dp"
         android:layout_weight="1"
-        android:text="Funda"
+        android:text="Funda/Learn"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
