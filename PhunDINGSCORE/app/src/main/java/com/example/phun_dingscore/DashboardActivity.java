@@ -23,6 +23,7 @@ import com.example.phun_dingscore.adaptor.SubjectAdapter;
 import com.example.phun_dingscore.data.SubjectRepository;
 import com.example.phun_dingscore.model.Assessment;
 import com.example.phun_dingscore.model.Subject;
+import com.example.phun_dingscore.notifications.NotificationHelper;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.List;
@@ -45,6 +46,8 @@ public class DashboardActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
+
+        NotificationHelper.createNotificationChannel(this);
 
         repository = new SubjectRepository(this);
         recyclerView = findViewById(R.id.recyclerSubjects);

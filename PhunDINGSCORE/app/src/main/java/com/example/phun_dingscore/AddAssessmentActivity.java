@@ -16,7 +16,7 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.example.phun_dingscore.data.SubjectRepository;
 import com.example.phun_dingscore.model.Assessment;
-import com.example.phun_dingscore.model.Subject;
+import com.example.phun_dingscore.notifications.NotificationHelper;
 import com.example.phun_dingscore.util.DateFormatUtil;
 import com.google.android.material.button.MaterialButton;
 
@@ -110,7 +110,7 @@ public class AddAssessmentActivity extends AppCompatActivity {
         if (dueDateMillis == null) {
             tvDueDate.setText("No due date set \u2014 tap to shoose one");
         } else {
-            tvDueDate.setText(DateFormatUtil.formatDate(dueDateMillis) + " \u00b7 reminder the day before at 9am");
+            tvDueDate.setText(DateFormatUtil.formatDate(dueDateMillis) + " \u00b7 reminders will be scheduled automatically.");
         }
     }
 
@@ -133,9 +133,14 @@ public class AddAssessmentActivity extends AppCompatActivity {
         Assessment assessment = new Assessment(assessmentId == -1 ? 0 : assessmentId, subjectId, name, weight, completed, score, dueDateMillis);
         if (assessmentId == -1) {
             repository.addAssessment(assessment);
+            NotificationHelper.createNotificationChannel(this);
+            NotificationHelper.scheduleOrCancelReminder(this, assessment);
             Toast.makeText(this, "Assessment added", Toast.LENGTH_SHORT).show();
         } else {
             repository.updateAssessment(assessment);
+
+            NotificationHelper.createNotificationChannel(this);
+            NotificationHelper.scheduleOrCancelReminder(this, assessment);
             Toast.makeText(this, "Assessment updated", Toast.LENGTH_SHORT).show();
         }
         finish();
@@ -144,6 +149,7 @@ public class AddAssessmentActivity extends AppCompatActivity {
     private void confrimDelete() {
         new AlertDialog.Builder(this).setTitle("Delete Assessment?").setMessage("This can't be undone.")
                 .setPositiveButton("Delete", (dialog, which) -> {
+                    NotificationHelper.cancelReminder(this, assessmentId);
                     repository.deleteAssessment(assessmentId);
                     finish();
                 }).setNegativeButton("Cancel", null).show();
