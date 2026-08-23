@@ -3,7 +3,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="#f3f5fc">
+    android:fitsSystemWindows="true"
+    android:background="@drawable/bg_app_dots">
     
     <LinearLayout
         android:layout_width="match_parent"
@@ -15,6 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:background="#4f46e5"
+            android:elevation="4dp"
             app:titleTextColor="#ffffff"/>
         
         <LinearLayout
