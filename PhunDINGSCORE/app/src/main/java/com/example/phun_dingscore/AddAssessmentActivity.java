@@ -108,7 +108,7 @@ public class AddAssessmentActivity extends AppCompatActivity {
 
     private void updateDueDateLabel() {
         if (dueDateMillis == null) {
-            tvDueDate.setText("No due date set \u2014 tap to shoose one");
+            tvDueDate.setText("No due date set \u2014 tap to choose one");
         } else {
             tvDueDate.setText(DateFormatUtil.formatDate(dueDateMillis) + " \u00b7 reminders will be scheduled automatically.");
         }

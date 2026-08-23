@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 
+import com.example.phun_dingscore.data.SubjectRepository;
 import com.example.phun_dingscore.model.Assessment;
 
 import java.util.ArrayList;
@@ -29,6 +30,16 @@ public class NotificationHelper {
         }
     }
 
+    public static void scheduleAllReminders(Context context){
+        SubjectRepository repository = new SubjectRepository(context);
+
+        List<Assessment> assessments = repository.getAllPendingAssessmentsWithDueDates();
+
+        for (Assessment assessment : assessments) {
+            scheduleOrCancelReminder(context,assessment);
+        }
+    }
+
     public static void scheduleOrCancelReminder(Context context, Assessment assessment) {
         cancelReminder(context, assessment.getId());
 
@@ -38,7 +49,12 @@ public class NotificationHelper {
         long dueDate = assessment.getDueDateMillis();
         long now = System.currentTimeMillis();
         //if (triggerAt <= System.currentTimeMillis()) return;
-        if (dueDate < now) return;
+
+        Calendar today = Calendar.getInstance();
+        Calendar due = Calendar.getInstance();
+        due.setTimeInMillis(dueDate);
+
+        if (due.get(Calendar.YEAR) < today.get(Calendar.YEAR) || (due.get(Calendar.YEAR) == today.get(Calendar.YEAR) && due.get(Calendar.DAY_OF_YEAR) < today.get(Calendar.DAY_OF_YEAR))) return;
 
         List<Integer> hours = getRemainingHours(dueDate);
         for (int i = 0; i < hours.size(); i++) {
@@ -48,7 +64,9 @@ public class NotificationHelper {
 
             reminderTime = moveOutOfQuietHours(reminderTime);
 
-            scheduleAlarm(context, assessment, reminderTime, i);
+            if (reminderTime > now) {
+                scheduleAlarm(context, assessment, reminderTime, i);
+            }
         }
     }
 

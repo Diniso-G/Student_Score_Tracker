@@ -192,7 +192,7 @@ public class SubjectDetailActivity extends AppCompatActivity {
 
     private void confirmDelete(){
         new AlertDialog.Builder(this).setTitle("Delete subject").setMessage("This removes " + (subject != null ? subject.getName() : "this subject") +
-                " and all of its assessments. Tgis cannot be undone.").setPositiveButton("Delete", (dialog, which) -> {
+                " and all of its assessments. This cannot be undone.").setPositiveButton("Delete", (dialog, which) -> {
                     repository.deleteSubject(subjectId);
                     finish();
         }).setNegativeButton("Cancel", null).show();

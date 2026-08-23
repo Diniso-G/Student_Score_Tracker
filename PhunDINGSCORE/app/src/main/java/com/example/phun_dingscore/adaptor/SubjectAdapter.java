@@ -70,10 +70,10 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
 
     private Long nextDueDate(List<Assessment> assessments){
         Long next = null;
-        long now = System.currentTimeMillis();
+        //long now = System.currentTimeMillis();
         for (Assessment assessment: assessments) {
             if (assessment.isCompleted() || assessment.getDueDateMillis() == null) continue;
-            if (assessment.getDueDateMillis() < now) continue;
+            //if (assessment.getDueDateMillis() < now) continue;
             if (next == null || assessment.getDueDateMillis() < next) next = assessment.getDueDateMillis();
         }
         return next;

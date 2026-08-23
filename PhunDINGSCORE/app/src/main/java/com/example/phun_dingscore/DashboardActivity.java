@@ -83,6 +83,9 @@ public class DashboardActivity extends AppCompatActivity {
         recyclerView.setVisibility(subjects.isEmpty() ? View.GONE : View.VISIBLE);
 
         List<Assessment> upcoming = repository.getUpcomingAssessments();
+
+        NotificationHelper.scheduleAllReminders(this);
+
         int dueSoonCount = 0;
         long weekFromNow = System.currentTimeMillis() + (7L * 24 * 60 * 60 * 1000);
         for (Assessment assessment : upcoming) {
