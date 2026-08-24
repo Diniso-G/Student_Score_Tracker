@@ -72,8 +72,24 @@ public class NotificationHelper {
 
     private static List<Integer> getRemainingHours(long dueDate) {
         List<Integer> hours = new ArrayList<>();
-        long now = System.currentTimeMillis();
-        long difference = dueDate - now;
+
+        Calendar today = Calendar.getInstance();
+        Calendar due = Calendar.getInstance();
+
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+
+        due.setTimeInMillis(dueDate);
+        due.set(Calendar.HOUR_OF_DAY, 0);
+        due.set(Calendar.MINUTE, 0);
+        due.set(Calendar.SECOND, 0);
+        due.set(Calendar.MILLISECOND, 0);
+
+        //long now = System.currentTimeMillis();
+        //long difference = dueDate - now;
+        long difference = due.getTimeInMillis() - today.getTimeInMillis();
         long daysRemaining = difference / (24L * 60L * 60L * 1000L);
 
         if (daysRemaining <= 1) {
@@ -95,31 +111,47 @@ public class NotificationHelper {
     }
 
     private static long createReminderTime(long dueDate, int hour, int reminderIndex) {
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTimeInMillis(dueDate);
+        //Calendar calendar = Calendar.getInstance();
+        //calendar.setTimeInMillis(dueDate);
 
-        long now = System.currentTimeMillis();
+        //long now = System.currentTimeMillis();
+        Calendar now = Calendar.getInstance();
+        Calendar due = Calendar.getInstance();
+        due.setTimeInMillis(dueDate);
 
-        long daysRemaining = (dueDate - now) / (24L * 60L * 60L * 1000L);
+        Calendar reminder = Calendar.getInstance();
+
+        Calendar today = Calendar.getInstance();
+        Calendar dueDay = Calendar.getInstance();
+
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+
+        dueDay.setTimeInMillis(dueDate);
+        dueDay.set(Calendar.HOUR_OF_DAY, 0);
+        dueDay.set(Calendar.MINUTE, 0);
+        dueDay.set(Calendar.SECOND, 0);
+        dueDay.set(Calendar.MILLISECOND, 0);
+
+        long difference = dueDay.getTimeInMillis() - today.getTimeInMillis();
+
+        long daysRemaining = difference / (24L * 60L * 60L * 1000L);
 
         if (daysRemaining > 14) {
-            Calendar reminder = Calendar.getInstance();
-
+            reminder = Calendar.getInstance();
             reminder.add(Calendar.DAY_OF_YEAR, 7);
-            reminder.set(Calendar.HOUR_OF_DAY, hour);
-            reminder.set(Calendar.MINUTE, 0);
-            reminder.set(Calendar.SECOND, 0);
-            reminder.set(Calendar.MILLISECOND, 0);
-
-            return reminder.getTimeInMillis();
+        } else {
+            reminder = (Calendar) due.clone();
         }
 
-        calendar.set(Calendar.HOUR_OF_DAY, hour);
-        calendar.set(Calendar.MINUTE, 0);
-        calendar.set(Calendar.SECOND, 0);
-        calendar.set(Calendar.MILLISECOND, 0);
+        reminder.set(Calendar.HOUR_OF_DAY, hour);
+        reminder.set(Calendar.MINUTE, 0);
+        reminder.set(Calendar.SECOND, 0);
+        reminder.set(Calendar.MILLISECOND, 0);
 
-        return calendar.getTimeInMillis();
+        return reminder.getTimeInMillis();
     }
 
     private static long moveOutOfQuietHours(long time) {

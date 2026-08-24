@@ -16,6 +16,7 @@ import com.example.phun_dingscore.util.DateFormatUtil;
 import com.example.phun_dingscore.util.PassMarkCalculator;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHolder> {
@@ -71,10 +72,20 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
     private Long nextDueDate(List<Assessment> assessments){
         Long next = null;
         //long now = System.currentTimeMillis();
+        Calendar today = Calendar.getInstance();
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+
+        long starOfToday = today.getTimeInMillis();
+
         for (Assessment assessment: assessments) {
             if (assessment.isCompleted() || assessment.getDueDateMillis() == null) continue;
             //if (assessment.getDueDateMillis() < now) continue;
-            if (next == null || assessment.getDueDateMillis() < next) next = assessment.getDueDateMillis();
+            long dueDate = assessment.getDueDateMillis();
+            if (dueDate < starOfToday) continue;
+            if (next == null || dueDate < next) next = dueDate;
         }
         return next;
     }
