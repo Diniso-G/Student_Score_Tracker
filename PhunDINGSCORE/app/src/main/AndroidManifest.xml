@@ -29,6 +29,7 @@
         <activity android:name=".AddSubjectActivity" android:exported="false" />
         <activity android:name=".AddAssessmentActivity" android:exported="false" />
         <activity android:name=".SubjectDetailActivity" android:exported="false" />
+        <activity android:name=".SummaryActivity" android:exported="false"/>
 
         <receiver android:name=".notifications.ReminderReciever" android:exported="false"/>
         <receiver android:name=".notifications.BootReciever" android:exported="false">

@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -55,6 +56,8 @@ public class DashboardActivity extends AppCompatActivity {
         tvEmptyState = findViewById(R.id.tvEmptyState);
         FloatingActionButton fab = findViewById(R.id.fabAdSubject);
 
+        Button btnSummary = findViewById(R.id.btnSummary);
+
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new SubjectAdapter(subject -> {
             Intent intent = new Intent(DashboardActivity.this, SubjectDetailActivity.class);
@@ -65,6 +68,11 @@ public class DashboardActivity extends AppCompatActivity {
 
         fab.setOnClickListener(v ->
                 startActivity(new Intent(DashboardActivity.this, AddSubjectActivity.class)));
+
+        btnSummary.setOnClickListener(v -> {
+            Intent intent = new Intent(DashboardActivity.this, SummaryActivity.class);
+            startActivity(intent);
+        });
 
         requestNotificationPermissionIfNeeded();
     }

@@ -52,6 +52,14 @@
             android:clipToPadding="false"
             android:paddingBottom="80dp" />
 
+
+        <Button
+            android:id="@+id/btnSummary"
+            android:layout_width="280dp"
+            android:layout_height="wrap_content"
+            android:text="View Academy Summary"
+            android:layout_margin="16dp"/>
+
     </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
