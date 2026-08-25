@@ -55,7 +55,7 @@ public class SummaryActivity extends AppCompatActivity {
 
         for (Subject subject : subjects) {
             List<Assessment> subjectAssessments = repository.getAssessmentsForSubject(subject.getId());
-            for (Assessment assessment : assessments) {
+            for (Assessment assessment : subjectAssessments) {
                 if (assessment.isCompleted()) completed++;
 
                 if (assessment.getDueDateMillis() == null) continue;

@@ -18,6 +18,8 @@ import com.example.phun_dingscore.SubjectDetailActivity;
 import com.example.phun_dingscore.data.SubjectRepository;
 import com.example.phun_dingscore.model.Assessment;
 
+import java.util.Calendar;
+
 public class ReminderReciever extends BroadcastReceiver {
     public static final String EXTRA_ASSESSMENT_ID = "assessment_id";
     public static final String EXTRA_ASSESSMENT_NAME = "assessment_name";
@@ -44,7 +46,21 @@ public class ReminderReciever extends BroadcastReceiver {
 
         long now = System.currentTimeMillis();
         long dueDate = assessment.getDueDateMillis() == null ? now : assessment.getDueDateMillis();
-        long difference = dueDate - now;
+
+        Calendar today = Calendar.getInstance();
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+
+        Calendar due = Calendar.getInstance();
+        due.setTimeInMillis(dueDate);
+        due.set(Calendar.HOUR_OF_DAY, 0);
+        due.set(Calendar.MINUTE, 0);
+        due.set(Calendar.SECOND, 0);
+        due.set(Calendar.MILLISECOND, 0);
+
+        long difference = due.getTimeInMillis() - today.getTimeInMillis();
         long daysRemaning = difference / (24L * 60L * 60L * 1000L);
 
         String title, message;

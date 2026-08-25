@@ -52,27 +52,44 @@ public class NotificationHelper {
 
         Calendar today = Calendar.getInstance();
         Calendar due = Calendar.getInstance();
+
+        today.set(Calendar.HOUR_OF_DAY, 0);
+        today.set(Calendar.MINUTE, 0);
+        today.set(Calendar.SECOND, 0);
+        today.set(Calendar.MILLISECOND, 0);
+
         due.setTimeInMillis(dueDate);
+        due.set(Calendar.HOUR_OF_DAY, 0);
+        due.set(Calendar.MINUTE, 0);
+        due.set(Calendar.SECOND, 0);
+        due.set(Calendar.MILLISECOND, 0);
 
-        if (due.get(Calendar.YEAR) < today.get(Calendar.YEAR) || (due.get(Calendar.YEAR) == today.get(Calendar.YEAR) && due.get(Calendar.DAY_OF_YEAR) < today.get(Calendar.DAY_OF_YEAR))) return;
+        if (due.before(today)) return;
 
-        List<Integer> hours = getRemainingHours(dueDate);
-        for (int i = 0; i < hours.size(); i++) {
-            long reminderTime = createReminderTime(dueDate, hours.get(i), i);
+        long difference = due.getTimeInMillis() - today.getTimeInMillis();
+        long daysRemaining = difference / (24L * 60L * 60L * 1000L);
 
-            if (reminderTime <= now) continue;
+        //if (due.get(Calendar.YEAR) < today.get(Calendar.YEAR) || (due.get(Calendar.YEAR) == today.get(Calendar.YEAR) && due.get(Calendar.DAY_OF_YEAR) < today.get(Calendar.DAY_OF_YEAR))) return;
 
-            reminderTime = moveOutOfQuietHours(reminderTime);
+        List<Integer> hours = getRemainingHours(daysRemaining);
+        for (int dayOffset = 0; dayOffset <= daysRemaining; dayOffset++) {
+            for (int i = 0; i < hours.size(); i++) {
+                long reminderTime = createReminderTime(dayOffset, hours.get(i));
 
-            if (reminderTime > now) {
-                scheduleAlarm(context, assessment, reminderTime, i);
+                if (reminderTime <= now) continue;
+
+                reminderTime = moveOutOfQuietHours(reminderTime);
+
+                if (reminderTime > now) {
+                    scheduleAlarm(context, assessment, reminderTime, dayOffset, i);
+                }
             }
         }
     }
 
-    private static List<Integer> getRemainingHours(long dueDate) {
+    private static List<Integer> getRemainingHours(long daysRemaining) {
         List<Integer> hours = new ArrayList<>();
-
+/*
         Calendar today = Calendar.getInstance();
         Calendar due = Calendar.getInstance();
 
@@ -91,7 +108,7 @@ public class NotificationHelper {
         //long difference = dueDate - now;
         long difference = due.getTimeInMillis() - today.getTimeInMillis();
         long daysRemaining = difference / (24L * 60L * 60L * 1000L);
-
+*/
         if (daysRemaining <= 1) {
             hours.add(8);
             hours.add(13);
@@ -99,9 +116,11 @@ public class NotificationHelper {
         } else if (daysRemaining <= 7) {
             hours.add(9);
             hours.add(16);
+            hours.add(17);
         } else if (daysRemaining <= 14) {
             hours.add(9);
             hours.add(16);
+            hours.add(17);
         } else {
             hours.add(9);
             hours.add(16);
@@ -110,12 +129,12 @@ public class NotificationHelper {
         return hours;
     }
 
-    private static long createReminderTime(long dueDate, int hour, int reminderIndex) {
+    private static long createReminderTime(int dayOffset, int hour) {
         //Calendar calendar = Calendar.getInstance();
         //calendar.setTimeInMillis(dueDate);
 
         //long now = System.currentTimeMillis();
-        Calendar now = Calendar.getInstance();
+/*        Calendar now = Calendar.getInstance();
         Calendar due = Calendar.getInstance();
         due.setTimeInMillis(dueDate);
 
@@ -139,13 +158,30 @@ public class NotificationHelper {
 
         long daysRemaining = difference / (24L * 60L * 60L * 1000L);
 
+
+        Calendar reminder;
+
         if (daysRemaining > 14) {
             reminder = Calendar.getInstance();
             reminder.add(Calendar.DAY_OF_YEAR, 7);
         } else {
             reminder = (Calendar) due.clone();
         }
+*/
 
+        Calendar reminder = Calendar.getInstance();
+
+        reminder.add(Calendar.DAY_OF_YEAR, dayOffset);
+/*
+        if (daysRemaining <= 1) {
+            reminder = Calendar.getInstance();
+            reminder.setTimeInMillis(dueDate);
+        } else if (daysRemaining <= 7) {
+            reminder = Calendar.getInstance();
+        } else {
+            reminder = Calendar.getInstance();
+        }
+*/
         reminder.set(Calendar.HOUR_OF_DAY, hour);
         reminder.set(Calendar.MINUTE, 0);
         reminder.set(Calendar.SECOND, 0);
@@ -172,11 +208,11 @@ public class NotificationHelper {
         return  calendar.getTimeInMillis();
     }
 
-    private  static void scheduleAlarm(Context context, Assessment assessment, long triggerAt, int reminderIndex) {
+    private  static void scheduleAlarm(Context context, Assessment assessment, long triggerAt, int dayOffset, int reminderIndex) {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (alarmManager == null) return;
 
-        PendingIntent pendingIntent = buildPendingIntent(context, assessment, reminderIndex);
+        PendingIntent pendingIntent = buildPendingIntent(context, assessment, dayOffset, reminderIndex);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (alarmManager.canScheduleExactAlarms()) {
@@ -195,28 +231,30 @@ public class NotificationHelper {
         AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         if (alarmManager == null) return;
 
-        for (int i = 0; i < 3; i++){
+        for (int day = 0; day <= 365; day++) {
+            for (int i = 0; i < 3; i++){
 
-            PendingIntent pendingIntent = PendingIntent.getBroadcast(context, requestCodeFor(assessmentId, i), new Intent(context, ReminderReciever.class), PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
+                PendingIntent pendingIntent = PendingIntent.getBroadcast(context, requestCodeFor(assessmentId, day, i), new Intent(context, ReminderReciever.class), PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
 
-            if (pendingIntent != null) {
-                alarmManager.cancel(pendingIntent);
-                pendingIntent.cancel();
+                if (pendingIntent != null) {
+                    alarmManager.cancel(pendingIntent);
+                    pendingIntent.cancel();
+                }
             }
         }
     }
 
-    private static PendingIntent buildPendingIntent(Context context, Assessment assessment, int reminderIndex){
+    private static PendingIntent buildPendingIntent(Context context, Assessment assessment, int dayOffset, int reminderIndex){
         Intent intent = new Intent(context, ReminderReciever.class);
         intent.putExtra(ReminderReciever.EXTRA_ASSESSMENT_ID, assessment.getId());
         intent.putExtra(ReminderReciever.EXTRA_ASSESSMENT_NAME, assessment.getName());
         intent.putExtra(ReminderReciever.EXTRA_SUBJECT_ID, assessment.getSubjectId());
-        int requestCode = requestCodeFor(assessment.getId(), reminderIndex);
+        int requestCode = requestCodeFor(assessment.getId(), dayOffset, reminderIndex);
         return PendingIntent.getBroadcast(context, requestCode, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private static int requestCodeFor(long assessmentId, int reminderIndex) {
-        return (int) (assessmentId * 10 + reminderIndex);
+    private static int requestCodeFor(long assessmentId, int dayOffset, int reminderIndex) {
+        return (int) (assessmentId * 1000 + dayOffset * 10 + reminderIndex);
     }
 
     private static long reminderTimeFor(long dueDateMillis) {
